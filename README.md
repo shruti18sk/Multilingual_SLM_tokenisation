@@ -1,10 +1,4 @@
-<div align="center">
-🌏 Multilingual Small LLMs
-Tokenization Efficiency across Hindi, Korean and English
-
-Open In Colab Show Image Show Image Show Image Show Image
-
-</div>
+<h1 align="center">🌏 Multilingual Small LLMs</h1> <h2 align="center">Tokenization Efficiency across Hindi, Korean and English</h2> <p align="center"> <a href="https://colab.research.google.com/github/shruti18sk/Multilingual_SLM_tokenisation/blob/main/multilingual_slm_tokenisation.ipynb"> <img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"> </a> </p>
 📌 Summary
 	
 What	How many more tokens do Hindi and Korean need than English in small language models?
@@ -14,10 +8,6 @@ Why it matters	More tokens means more compute, memory and latency per sentence, 
 Next	Study how 8-bit and 4-bit quantization affects quality, memory and speed for each language.
 
 Early-stage experiments for a research study on optimising multilingual small language models (SLMs) for resource-constrained devices. This repo covers Stage 1: tokenization efficiency. Stage 2 (quantization) is planned.
-
-📑 Contents
-
-Motivation · Method · Results · Korean example · Observations · Limitations · Next steps · Run it
 
 💡 Motivation
 
@@ -44,7 +34,7 @@ Model	English	Hindi	Korean
 Qwen2.5-1.5B	4.76	2.77	3.41
 TinyLlama-1.1B-Chat	4.19	2.36	1.59
 SmolLM2-1.7B	4.69	2.36	1.19
-<p align="center"> <img src="results/bytes_per_token_plot.png" alt="Tokenizer efficiency by language" width="720"> </p> <details> <summary><b>📂 Click to see the full results table (all metrics)</b></summary>
+<p align="center"> <img src="results/bytes_per_token_plot.png" alt="Tokenizer efficiency by language" width="720"> </p> <details> <summary><b>📂 Full results table (all metrics)</b></summary> <br>
 Model	Lang	Parity	CI low	CI high	Fertility	Bytes/token	Avg tokens
 Qwen2.5-1.5B	en	1.00	1.00	1.00	1.32	4.76	27.53
 Qwen2.5-1.5B	hi	4.40	4.30	4.51	4.76	2.77	119.05
@@ -58,7 +48,7 @@ TinyLlama-1.1B-Chat	ko	3.23	3.16	3.30	6.64	1.59	98.89
 
 Raw file: token_ratio.csv
 
-</details> <details> <summary><b>🧪 Click to see how the 5-sentence pilot compared with the final run</b></summary>
+</details> <details> <summary><b>🧪 5-sentence pilot vs final run</b></summary> <br>
 Model	Korean (pilot)	Korean (FLORES, n=300)	Hindi (pilot)	Hindi (FLORES, n=300)
 Qwen2.5-1.5B	1.86x	1.71x	4.76x	4.40x
 TinyLlama-1.1B-Chat	3.64x	3.23x	5.18x	4.55x
@@ -67,13 +57,12 @@ SmolLM2-1.7B	5.50x	4.83x	5.86x	5.09x
 The pilot overestimated the ratios by about 8-13%; the model ranking stayed the same.
 
 </details>
-🇰🇷 Korean tokenization example
+🇰🇷 Korean Tokenization Example
 
 The same sentence, tokenized by each model:
 
 EN: He built a WiFi door bell, he said.
 KO: 그는 무선 도어벨(Wi-Fi doorbell)을 만들었다고 말했다.
-<p align="center"> <img src="results/korean_example_tokens.png" alt="Tokens needed for one Korean sentence" width="640"> </p>
 Model	Tokens	What happens
 Qwen2.5-1.5B	20	Most Hangul syllables are single tokens
 TinyLlama-1.1B-Chat	38	Some syllables stay whole, others are split into bytes
@@ -86,24 +75,18 @@ Hindi needs roughly 4.4-5.1x more tokens than English across all three models.
 Korean varies strongly by tokenizer: from 1.71x (Qwen2.5) to 4.83x (SmolLM2).
 SmolLM2 on Korean has about 1.19 bytes/token, and the example sentence shows byte-level splitting. This is consistent with frequent byte-level fallback, but the fallback rate over the full dataset has not been measured yet.
 Qwen2.5 handles Korean better (3.41 bytes/token) than Hindi (2.77 bytes/token), so coverage differs by language even within one model.
-📚 Related work
-Petrov et al. (2023), Language Model Tokenizers Introduce Unfairness Between Languages: arXiv:2305.15425
+📚 Related Work
+Petrov et al. (2023): arXiv:2305.15425
 ⚠️ Limitations
 Only 3 languages and 3 small models; tokenizer vocabulary size and training data were not controlled for.
 FLORES text is Wikipedia/news style; results may differ for conversational text.
 The first 300 devtest sentences were used (not randomly sampled).
 The Korean example is a single sentence; it illustrates the effect but does not measure it.
 Tokenization cost only; no model quality evaluation yet.
-🚀 Next steps
+🚀 Next Steps
 [ ] Add more tokenizers (e.g. Gemma, Llama-3.2) and measure byte-fallback rates over the full set
 [ ] Quantization (FP16 vs 8-bit vs 4-bit): perplexity (bits-per-byte), memory and speed per language
 [ ] Downstream accuracy on Hindi/Korean benchmarks
-▶️ Run it
+▶️ Run It
 
-Click the Open In Colab badge at the top, or open notebooks/multilingual_slm_tokenisation.ipynb in Google Colab. Dependencies: requirements.txt.
-
-<div align="center">
-
-Author: Shruti Singh Kushwah · GitHub
-
-</div>
+Click the Open In Colab button at the top, or open multilingual_slm_tokenisation.ipynb in Google Colab. Dependencies: requirements.txt.
