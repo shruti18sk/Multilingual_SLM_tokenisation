@@ -58,6 +58,14 @@ Small LLMs are attractive for on-device use, but the number of tokens needed to 
 
 Raw file: [token_ratio.csv](token_ratio.csv)
 
+### Pilot (5 sentences) vs final run (n = 300)
+
+| Model | Korean (pilot) | Korean (FLORES) | Hindi (pilot) | Hindi (FLORES) |
+|---|---|---|---|---|
+| Qwen2.5-1.5B | 1.86x | 1.71x | 4.76x | 4.40x |
+| TinyLlama-1.1B-Chat | 3.64x | 3.23x | 5.18x | 4.55x |
+| SmolLM2-1.7B | 5.50x | 4.83x | 5.86x | 5.09x |
+
 ### Korean tokenization example
 
 Sentence: `그는 무선 도어벨(Wi-Fi doorbell)을 만들었다고 말했다.` (EN: `He built a WiFi door bell, he said.`)
